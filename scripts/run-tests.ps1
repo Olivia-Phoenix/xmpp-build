@@ -7,15 +7,40 @@ param(
 # XMPP repositories on Windows in dependency order.
 $ErrorActionPreference = 'Stop'
 
+function Show-Usage {
+    $lines = @(
+        'Usage: run-tests.ps1 [-Preset NAME[,NAME...]] [-Repo NAME[,NAME...]]',
+        '',
+        'Runs cmake --preset / cmake --build --preset / ctest --preset for the chosen',
+        '(labels, presets) in dependency order. Without -Preset or -Repo, every',
+        'supported preset of every item runs. -Preset and -Repo accept comma-separated',
+        'values; -Repo keeps only items with a matching label and -Preset intersects the',
+        "requested presets with each item's supported presets (items with an empty",
+        'intersection are skipped). The Windows MSVC ARM64 dependency prefix is',
+        'provisioned first if missing.',
+        '',
+        'Items, in dependency order:',
+        '  xmpp-platform, op_hashtable, xmpp-i18n, xmpp-sqlite, xmpp-crypto,',
+        '  xmpp-persistence, xmpp-auth, StanzaParser, StanzaGenerator,',
+        '  XmppConnection, consumers',
+        '',
+        'Presets:',
+        '  win-debug'
+    )
+    foreach ($line in $lines) {
+        [Console]::Error.WriteLine($line)
+    }
+}
+
 if ($args.Count -gt 0) {
-    Write-Output ("error: unexpected arguments: {0}" -f ($args -join ' '))
-    Write-Output 'Usage: run-tests.ps1 [-Preset NAME[,NAME...]] [-Repo NAME[,NAME...]]'
+    [Console]::Error.WriteLine(("error: unexpected arguments: {0}" -f ($args -join ' ')))
+    Show-Usage
     exit 2
 }
 
 # Accept comma-separated values both as in-session arrays (-Repo a,b) and as
 # literal strings passed through powershell -File ("a,b").
-function Split-List {
+function ConvertTo-List {
     param(
         [string[]]$Values
     )
@@ -32,8 +57,8 @@ function Split-List {
     return $result
 }
 
-$Preset = @(Split-List -Values $Preset)
-$Repo = @(Split-List -Values $Repo)
+$Preset = @(ConvertTo-List -Values $Preset)
+$Repo = @(ConvertTo-List -Values $Repo)
 
 $root = Split-Path -Parent $PSScriptRoot
 $workspace = Split-Path -Parent $root
@@ -58,13 +83,15 @@ $knownLabels = @($items | ForEach-Object { $_.Label })
 
 foreach ($p in $Preset) {
     if ($knownPresets -notcontains $p) {
-        Write-Output "error: unknown preset: $p"
+        [Console]::Error.WriteLine(("error: unknown preset: {0}" -f $p))
+        Show-Usage
         exit 2
     }
 }
 foreach ($r in $Repo) {
     if ($knownLabels -notcontains $r) {
-        Write-Output "error: unknown repo: $r"
+        [Console]::Error.WriteLine(("error: unknown repo: {0}" -f $r))
+        Show-Usage
         exit 2
     }
 }

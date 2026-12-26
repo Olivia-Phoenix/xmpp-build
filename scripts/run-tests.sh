@@ -109,7 +109,7 @@ done
 
 if [ ! -f "$prefix/lib/cmake/MbedTLS/MbedTLSConfig.cmake" ] || [ ! -f "$prefix/lib/cmake/expat-2.7.1/expat-config.cmake" ]; then
     echo "xmpp-deps missing under $prefix; provisioning"
-    if ! "$root/scripts/provision-deps.sh"; then
+    if ! bash "$root/scripts/provision-deps.sh"; then
         echo "error: provisioning failed" >&2
         exit 1
     fi

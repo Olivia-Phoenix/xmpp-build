@@ -7,9 +7,25 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 
+function Show-Usage {
+    $lines = @(
+        'Usage: provision-deps.ps1 [-Force]',
+        '',
+        'Downloads and builds pinned mbedTLS 3.6.4 and Expat 2.7.1 (Debug and Release,',
+        'static) with Visual Studio 2022 MSVC ARM64 and installs them into',
+        '..\deps\msvc-arm64. Downloads, sources and build trees live under',
+        'xmpp-build\build\deps.',
+        '',
+        '  -Force    rebuild even when both dependency CMake config files exist'
+    )
+    foreach ($line in $lines) {
+        [Console]::Error.WriteLine($line)
+    }
+}
+
 if ($args.Count -gt 0) {
-    Write-Output ("error: unexpected arguments: {0}" -f ($args -join ' '))
-    Write-Output 'Usage: provision-deps.ps1 [-Force]'
+    [Console]::Error.WriteLine(("error: unexpected arguments: {0}" -f ($args -join ' ')))
+    Show-Usage
     exit 2
 }
 

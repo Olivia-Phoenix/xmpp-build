@@ -1,10 +1,11 @@
 # xmpp-build
 
-Provisioning and preset-runner scripts for the ten sibling C repositories:
+Provisioning and preset-runner scripts for the ten sibling C repositories and
+the combined consumer project (`xmpp-sqlite/tests/consumers`):
 
 `XmppConnection`, `StanzaParser`, `StanzaGenerator`, `xmpp-auth`, `xmpp-crypto`,
-`xmpp-i18n`, `xmpp-persistence`, `xmpp-platform`, `xmpp-sqlite`, `xmpp-sqlite/tests/consumers`,
-and `op_hashtable`.
+`xmpp-i18n`, `xmpp-persistence`, `xmpp-platform`, `xmpp-sqlite`, and
+`op_hashtable`.
 
 Each repository carries its own `CMakePresets.json`. This repository holds the
 shared pinned dependency provisioning and the runner that executes the presets in
