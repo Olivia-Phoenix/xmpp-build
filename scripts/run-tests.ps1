@@ -9,9 +9,31 @@ $ErrorActionPreference = 'Stop'
 
 if ($args.Count -gt 0) {
     Write-Output ("error: unexpected arguments: {0}" -f ($args -join ' '))
-    Write-Output 'Usage: run-tests.ps1 [-Preset NAME]... [-Repo NAME]...'
+    Write-Output 'Usage: run-tests.ps1 [-Preset NAME[,NAME...]] [-Repo NAME[,NAME...]]'
     exit 2
 }
+
+# Accept comma-separated values both as in-session arrays (-Repo a,b) and as
+# literal strings passed through powershell -File ("a,b").
+function Split-List {
+    param(
+        [string[]]$Values
+    )
+
+    $result = @()
+    foreach ($value in $Values) {
+        foreach ($part in ($value -split ',')) {
+            $trimmed = $part.Trim()
+            if ($trimmed -ne '') {
+                $result += $trimmed
+            }
+        }
+    }
+    return $result
+}
+
+$Preset = @(Split-List -Values $Preset)
+$Repo = @(Split-List -Values $Repo)
 
 $root = Split-Path -Parent $PSScriptRoot
 $workspace = Split-Path -Parent $root

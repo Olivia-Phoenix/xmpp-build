@@ -66,11 +66,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Olivi\Dev\xmpp-buil
 powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Olivi\Dev\xmpp-build\scripts\run-tests.ps1 -Preset win-debug -Repo xmpp-platform
 ```
 
-`--preset NAME` / `-Preset NAME` and `--repo NAME` / `-Repo NAME` may each be
-repeated. `--repo` keeps only items with a matching label; `--preset` intersects
-the requested presets with each item's supported presets, skipping items whose
-intersection is empty. With neither option, every supported preset of every item
-runs. The Windows runner supports `win-debug`; the Linux runner supports
+`--repo` / `-Repo` keeps only items with a matching label; `--preset` /
+`-Preset` intersects the requested presets with each item's supported presets,
+skipping items whose intersection is empty. With neither option, every
+supported preset of every item runs. In Bash, repeat the flag to pass several
+values (`--preset linux-debug --preset linux-release --repo StanzaParser --repo
+XmppConnection`). In PowerShell, a named parameter can be given only once
+(repeating `-Preset a -Preset b` fails parameter binding), so pass
+comma-separated values instead (`-Preset win-debug`, `-Repo
+StanzaParser,XmppConnection`, or `-Preset NAME1,NAME2`); comma-separated values
+are split into a list both in a PowerShell session and when passed through
+`powershell -File`. The Windows runner supports `win-debug`; the Linux runner supports
 `linux-debug`, `linux-release`, `linux-asan`, `linux-tsan` and (for the
 fuzz-capable items) `linux-fuzz`.
 
