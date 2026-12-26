@@ -1,10 +1,10 @@
 # xmpp-build
 
-Provisioning and preset-runner scripts for the ten sibling C repositories and
-the combined consumer project (`xmpp-sqlite/tests/consumers`):
+Provisioning and preset-runner scripts for the eleven sibling C repositories
+and the combined consumer project (`xmpp-sqlite/tests/consumers`):
 
 `XmppConnection`, `StanzaParser`, `StanzaGenerator`, `xmpp-auth`, `xmpp-crypto`,
-`xmpp-i18n`, `xmpp-persistence`, `xmpp-platform`, `xmpp-sqlite`, and
+`xmpp-i18n`, `madrigal`, `xmpp-persistence`, `xmpp-platform`, `xmpp-sqlite`, and
 `op_hashtable`.
 
 Each repository carries its own `CMakePresets.json`. This repository holds the
@@ -100,8 +100,16 @@ non-zero if anything failed.
 9. `StanzaGenerator`
 10. `XmppConnection`
 11. `consumers` (`xmpp-sqlite/tests/consumers`)
+12. `madrigal`
 
 ### Preset names
 
-- Linux/WSL: `linux-debug`, `linux-release` (asserts on), `linux-asan` (ASan+UBSan), `linux-tsan` (TSan); `linux-fuzz` (tests off, libFuzzer targets) on `StanzaParser`, `StanzaGenerator` and `XmppConnection` only. `consumers` has `linux-debug` only.
+- Linux/WSL: `linux-debug`, `linux-release` (asserts on), `linux-asan` (ASan+UBSan), `linux-tsan` (TSan); `linux-fuzz` (tests off, libFuzzer targets) on `StanzaParser`, `StanzaGenerator` and `XmppConnection` only. `consumers` has `linux-debug` only; `madrigal` supports the four non-fuzz Linux presets.
 - Windows: `win-debug` (Debug, MSVC ARM64) on every item.
+
+### Full-run counts
+
+With neither `--repo`/`-Repo` nor `--preset`/`-Preset` given:
+
+- Linux/WSL: 11 repositories × 4 presets + 3 `linux-fuzz` + `consumers` (`linux-debug`) = **48** runs (`Summary: 48 passed, 0 failed`).
+- Windows: 11 repositories + `consumers`, each `win-debug` = **12** runs (`Summary: 12 passed, 0 failed`).

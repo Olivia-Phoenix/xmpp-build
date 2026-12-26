@@ -22,7 +22,7 @@ function Show-Usage {
         'Items, in dependency order:',
         '  xmpp-platform, op_hashtable, xmpp-i18n, xmpp-sqlite, xmpp-crypto,',
         '  xmpp-persistence, xmpp-auth, StanzaParser, StanzaGenerator,',
-        '  XmppConnection, consumers',
+        '  XmppConnection, consumers, madrigal',
         '',
         'Presets:',
         '  win-debug'
@@ -75,7 +75,8 @@ $items = @(
     [pscustomobject]@{ Label = 'StanzaParser';    Dir = 'StanzaParser';               Presets = @('win-debug') },
     [pscustomobject]@{ Label = 'StanzaGenerator'; Dir = 'StanzaGenerator';            Presets = @('win-debug') },
     [pscustomobject]@{ Label = 'XmppConnection';  Dir = 'XmppConnection';             Presets = @('win-debug') },
-    [pscustomobject]@{ Label = 'consumers';       Dir = 'xmpp-sqlite\tests\consumers'; Presets = @('win-debug') }
+    [pscustomobject]@{ Label = 'consumers';       Dir = 'xmpp-sqlite\tests\consumers'; Presets = @('win-debug') },
+    [pscustomobject]@{ Label = 'madrigal';        Dir = 'madrigal';                   Presets = @('win-debug') }
 )
 
 $knownPresets = @('win-debug')

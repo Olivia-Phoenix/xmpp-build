@@ -17,7 +17,7 @@ are skipped). The Linux/WSL dependency prefix is provisioned first if missing.
 Items, in dependency order:
   xmpp-platform, op_hashtable, xmpp-i18n, xmpp-sqlite, xmpp-crypto,
   xmpp-persistence, xmpp-auth, StanzaParser, StanzaGenerator,
-  XmppConnection, consumers
+  XmppConnection, consumers, madrigal
 
 Presets:
   linux-debug, linux-release, linux-asan, linux-tsan, linux-fuzz
@@ -64,8 +64,8 @@ root=$(cd "$(dirname "$0")/.." && pwd)
 workspace=$(cd "$root/.." && pwd)
 prefix="$HOME/.local/xmpp-deps"
 
-labels=(xmpp-platform op_hashtable xmpp-i18n xmpp-sqlite xmpp-crypto xmpp-persistence xmpp-auth StanzaParser StanzaGenerator XmppConnection consumers)
-dirs=(xmpp-platform op_hashtable xmpp-i18n xmpp-sqlite xmpp-crypto xmpp-persistence xmpp-auth StanzaParser StanzaGenerator XmppConnection xmpp-sqlite/tests/consumers)
+labels=(xmpp-platform op_hashtable xmpp-i18n xmpp-sqlite xmpp-crypto xmpp-persistence xmpp-auth StanzaParser StanzaGenerator XmppConnection consumers madrigal)
+dirs=(xmpp-platform op_hashtable xmpp-i18n xmpp-sqlite xmpp-crypto xmpp-persistence xmpp-auth StanzaParser StanzaGenerator XmppConnection xmpp-sqlite/tests/consumers madrigal)
 all_presets=(linux-debug linux-release linux-asan linux-tsan linux-fuzz)
 
 item_presets() {
