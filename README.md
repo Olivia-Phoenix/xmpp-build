@@ -1,0 +1,100 @@
+# xmpp-build
+
+Provisioning and preset-runner scripts for the ten sibling C repositories:
+
+`XmppConnection`, `StanzaParser`, `StanzaGenerator`, `xmpp-auth`, `xmpp-crypto`,
+`xmpp-i18n`, `xmpp-persistence`, `xmpp-platform`, `xmpp-sqlite`, `xmpp-sqlite/tests/consumers`,
+and `op_hashtable`.
+
+Each repository carries its own `CMakePresets.json`. This repository holds the
+shared pinned dependency provisioning and the runner that executes the presets in
+dependency order.
+
+## Canonical toolchains
+
+- **Linux/WSL:** Clang 18 at `/usr/bin/clang-18`, Ninja generator.
+- **Windows:** MSVC 19.44 ARM64 via generator `Visual Studio 17 2022`, architecture `ARM64`.
+
+## Shared dependency prefixes
+
+| Platform | Prefix | Contents |
+| --- | --- | --- |
+| Linux/WSL | `$HOME/.local/xmpp-deps` (`~/.local/xmpp-deps`) | mbedTLS 3.6.4 (`lib/cmake/MbedTLS/MbedTLSConfig.cmake`), Expat 2.7.1 (`lib/cmake/expat-2.7.1/expat-config.cmake`), static Release libraries |
+| Windows | `C:\Users\Olivi\Dev\deps\msvc-arm64` (from each repo: `${sourceDir}/../deps/msvc-arm64`) | mbedTLS 3.6.4 Debug+Release (`MbedTLSConfig.cmake`, `mbedcrypto*.lib`), Expat 2.7.1 Debug+Release (`expat-config.cmake`, `expat-debug.cmake`/`expat-release.cmake`) |
+
+Pinned archives (SHA-256 verified before extraction):
+
+- mbedTLS 3.6.4: `https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.4/mbedtls-3.6.4.tar.bz2`
+  SHA-256 `ec35b18a6c593cf98c3e30db8b98ff93e8940a8c4e690e66b41dfc011d678110`
+- Expat 2.7.1: `https://github.com/libexpat/libexpat/releases/download/R_2_7_1/expat-2.7.1.tar.gz`
+  SHA-256 `0cce2e6e69b327fc607b8ff264f4b66bdf71ead55a87ffd5f3143f535f15cfa2`
+
+## Provisioning dependencies
+
+Linux/WSL (downloads, sources and build trees go under `~/.cache/xmpp-build`):
+
+```bash
+wsl.exe -e bash /mnt/c/Users/Olivi/Dev/xmpp-build/scripts/provision-deps.sh
+wsl.exe -e bash /mnt/c/Users/Olivi/Dev/xmpp-build/scripts/provision-deps.sh --force
+```
+
+Windows (downloads, sources and build trees go under `xmpp-build\build\deps`,
+which is git-ignored):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Olivi\Dev\xmpp-build\scripts\provision-deps.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Olivi\Dev\xmpp-build\scripts\provision-deps.ps1 -Force
+```
+
+Both scripts skip with a message and exit 0 when both dependency CMake config
+files already exist under the prefix. `--force` / `-Force` rebuilds and
+reinstalls both projects.
+
+## Running the preset matrix
+
+Linux/WSL:
+
+```bash
+wsl.exe -e bash /mnt/c/Users/Olivi/Dev/xmpp-build/scripts/run-tests.sh
+wsl.exe -e bash /mnt/c/Users/Olivi/Dev/xmpp-build/scripts/run-tests.sh --preset linux-debug --repo xmpp-platform
+```
+
+Windows:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Olivi\Dev\xmpp-build\scripts\run-tests.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Olivi\Dev\xmpp-build\scripts\run-tests.ps1 -Preset win-debug -Repo xmpp-platform
+```
+
+`--preset NAME` / `-Preset NAME` and `--repo NAME` / `-Repo NAME` may each be
+repeated. `--repo` keeps only items with a matching label; `--preset` intersects
+the requested presets with each item's supported presets, skipping items whose
+intersection is empty. With neither option, every supported preset of every item
+runs. The Windows runner supports `win-debug`; the Linux runner supports
+`linux-debug`, `linux-release`, `linux-asan`, `linux-tsan` and (for the
+fuzz-capable items) `linux-fuzz`.
+
+If the platform prefix is missing, the runner runs the corresponding provisioning
+script first. For each `(item, preset)` it runs `cmake --preset`, then
+`cmake --build --preset`, then `ctest --preset --output-on-failure`. It continues
+after failures, prints a pass/fail summary with the failed pairs, and exits
+non-zero if anything failed.
+
+### Item labels, in dependency order
+
+1. `xmpp-platform`
+2. `op_hashtable`
+3. `xmpp-i18n`
+4. `xmpp-sqlite`
+5. `xmpp-crypto`
+6. `xmpp-persistence`
+7. `xmpp-auth`
+8. `StanzaParser`
+9. `StanzaGenerator`
+10. `XmppConnection`
+11. `consumers` (`xmpp-sqlite/tests/consumers`)
+
+### Preset names
+
+- Linux/WSL: `linux-debug`, `linux-release` (asserts on), `linux-asan` (ASan+UBSan), `linux-tsan` (TSan); `linux-fuzz` (tests off, libFuzzer targets) on `StanzaParser`, `StanzaGenerator` and `XmppConnection` only. `consumers` has `linux-debug` only.
+- Windows: `win-debug` (Debug, MSVC ARM64) on every item.
