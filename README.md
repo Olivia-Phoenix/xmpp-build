@@ -1,11 +1,11 @@
 # xmpp-build
 
-Provisioning and preset-runner scripts for the eleven sibling C repositories
+Provisioning and preset-runner scripts for the twelve sibling C repositories
 and the combined consumer project (`xmpp-sqlite/tests/consumers`):
 
 `XmppConnection`, `StanzaParser`, `StanzaGenerator`, `xmpp-auth`, `xmpp-crypto`,
-`xmpp-i18n`, `madrigal`, `xmpp-persistence`, `xmpp-platform`, `xmpp-sqlite`, and
-`op_hashtable`.
+`xmpp-i18n`, `madrigal`, `xmpp-persistence`, `xmpp-platform`, `xmpp-sqlite`,
+`regionq`, and `op_hashtable`.
 
 Each repository carries its own `CMakePresets.json`. This repository holds the
 shared pinned dependency provisioning and the runner that executes the presets in
@@ -89,18 +89,19 @@ non-zero if anything failed.
 
 ### Item labels, in dependency order
 
-1. `xmpp-platform`
-2. `op_hashtable`
-3. `xmpp-i18n`
-4. `xmpp-sqlite`
-5. `xmpp-crypto`
-6. `xmpp-persistence`
-7. `xmpp-auth`
-8. `StanzaParser`
-9. `StanzaGenerator`
-10. `XmppConnection`
-11. `consumers` (`xmpp-sqlite/tests/consumers`)
-12. `madrigal`
+1. `regionq`
+2. `xmpp-platform`
+3. `op_hashtable`
+4. `xmpp-i18n`
+5. `xmpp-sqlite`
+6. `xmpp-crypto`
+7. `xmpp-persistence`
+8. `xmpp-auth`
+9. `StanzaParser`
+10. `StanzaGenerator`
+11. `XmppConnection`
+12. `consumers` (`xmpp-sqlite/tests/consumers`)
+13. `madrigal`
 
 ### Preset names
 
@@ -111,5 +112,5 @@ non-zero if anything failed.
 
 With neither `--repo`/`-Repo` nor `--preset`/`-Preset` given:
 
-- Linux/WSL: 11 repositories × 4 presets + 3 `linux-fuzz` + `consumers` (`linux-debug`) = **48** runs (`Summary: 48 passed, 0 failed`).
-- Windows: 11 repositories + `consumers`, each `win-debug` = **12** runs (`Summary: 12 passed, 0 failed`).
+- Linux/WSL: 12 repositories × 4 presets + 3 `linux-fuzz` + `consumers` (`linux-debug`) = **52** runs (`Summary: 52 passed, 0 failed`).
+- Windows: 12 repositories + `consumers`, each `win-debug` = **13** runs (`Summary: 13 passed, 0 failed`).

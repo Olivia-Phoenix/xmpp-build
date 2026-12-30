@@ -20,7 +20,7 @@ function Show-Usage {
         'provisioned first if missing.',
         '',
         'Items, in dependency order:',
-        '  xmpp-platform, op_hashtable, xmpp-i18n, xmpp-sqlite, xmpp-crypto,',
+        '  regionq, xmpp-platform, op_hashtable, xmpp-i18n, xmpp-sqlite, xmpp-crypto,',
         '  xmpp-persistence, xmpp-auth, StanzaParser, StanzaGenerator,',
         '  XmppConnection, consumers, madrigal',
         '',
@@ -65,6 +65,7 @@ $workspace = Split-Path -Parent $root
 $prefix = Join-Path $workspace 'deps\msvc-arm64'
 
 $items = @(
+    [pscustomobject]@{ Label = 'regionq';         Dir = 'regionq';                   Presets = @('win-debug') },
     [pscustomobject]@{ Label = 'xmpp-platform';   Dir = 'xmpp-platform';              Presets = @('win-debug') },
     [pscustomobject]@{ Label = 'op_hashtable';   Dir = 'op_hashtable';               Presets = @('win-debug') },
     [pscustomobject]@{ Label = 'xmpp-i18n';       Dir = 'xmpp-i18n';                  Presets = @('win-debug') },

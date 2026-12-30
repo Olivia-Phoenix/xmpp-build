@@ -1,7 +1,7 @@
 # AGENTS.md — xmpp-build
 
 Workspace build tool repository (local-only, no remote) holding pinned dependency
-provisioning and the cross-repo preset runner for the eleven sibling C repositories
+provisioning and the cross-repo preset runner for the twelve sibling C repositories
 (including `madrigal`); it has no product code and no CMake project of its own.
 Every repository owns a `CMakePresets.json` with the same preset names from one
 shared scheme (repo-specific warnings-as-errors variable; the combined consumer
@@ -26,15 +26,15 @@ runner.
   missing, then for each item in dependency order run `cmake --preset`,
   `cmake --build --preset`, `ctest --preset --output-on-failure`; they continue
   after failures, print a pass/fail summary and exit non-zero if anything failed.
-  Dependency order and item labels: `xmpp-platform`, `op_hashtable`, `xmpp-i18n`,
-  `xmpp-sqlite`, `xmpp-crypto`, `xmpp-persistence`, `xmpp-auth`, `StanzaParser`,
-  `StanzaGenerator`, `XmppConnection`, `consumers`
+  Dependency order and item labels: `regionq`, `xmpp-platform`, `op_hashtable`,
+  `xmpp-i18n`, `xmpp-sqlite`, `xmpp-crypto`, `xmpp-persistence`, `xmpp-auth`,
+  `StanzaParser`, `StanzaGenerator`, `XmppConnection`, `consumers`
   (`xmpp-sqlite/tests/consumers`), `madrigal` (dir `madrigal`).
   `--preset`/`--repo` (bash, repeatable) and `-Preset`/`-Repo` (PowerShell,
   comma-separated arrays) narrow the run by label and intersect presets with
-  each item's supported set. Full Linux run: 11 repositories × 4 presets + 3
-  `linux-fuzz` + `consumers linux-debug` = 48; full Windows run: 11 repositories
-  + `consumers` = 12, each `win-debug`.
+  each item's supported set. Full Linux run: 12 repositories × 4 presets + 3
+  `linux-fuzz` + `consumers linux-debug` = 52; full Windows run: 12 repositories
+  + `consumers` = 13, each `win-debug`.
 - **Canonical presets:** `linux-debug`, `linux-release` (Release with asserts on),
   `linux-asan` (ASan+UBSan), `linux-tsan` (TSan), `win-debug`; plus `linux-fuzz`
   (libFuzzer smoke tests, tests off) only in `XmppConnection`, `StanzaParser` and
